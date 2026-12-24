@@ -4,486 +4,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ScanApp QR Scanner</title>
-
+<title>Student Bus Scanner</title>
 <script src="https://unpkg.com/html5-qrcode"></script>
-
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:#f2f5fa;
-  color:#192943;
-  font-family:Prompt,sans-serif
-}
-header{
-  background:linear-gradient(135deg,#17365d,#3478b8);
-  color:white;
-  padding:25px 15px;
-  text-align:center
-}
-header h2{margin:0 0 5px;font-size:23px}
-header p{margin:0;font-size:13px;opacity:.85}
-main{max-width:720px;margin:22px auto;padding:0 14px}
-.card{
-  background:white;
-  padding:22px;
-  border-radius:18px;
-  box-shadow:0 5px 22px #18345612;
-  margin-bottom:17px
-}
-.center{text-align:center}
-label{display:block;text-align:left;margin:12px 0 6px;font-weight:500}
-select{
-  width:100%;
-  padding:13px;
-  border:1px solid #d9e1eb;
-  border-radius:10px;
-  font:15px Prompt;
-  background:white
-}
-button{
-  border:0;
-  border-radius:10px;
-  padding:12px 18px;
-  margin:5px;
-  font:600 15px Prompt;
-  cursor:pointer
-}
-.start{background:#16865c;color:white}
-.stop{background:#c43c4b;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-#reader{
-  width:100%;
-  max-width:550px;
-  margin:18px auto;
-  overflow:hidden
-}
-.status{
-  background:#eef2f7;
-  padding:16px;
-  border-radius:12px;
-  margin-top:15px;
-  overflow-wrap:anywhere;
-  font-size:14px
-}
-.ok{background:#e1f7eb;color:#126b42}
-.bad{background:#ffebeb;color:#a52b36}
-.small{font-size:12px;color:#78869b}
-.info{
-  background:#f3f6fa;
-  border-radius:12px;
-  padding:13px;
-  margin-top:14px;
-  text-align:left;
-  font-size:13px
-}
-.footer{text-align:center;color:#8491a4;font-size:12px;padding:20px}
+body{font-family:Arial,sans-serif;background:#f2f5fa;margin:0;color:#192943}
+header{background:#17365d;color:white;text-align:center;padding:25px}
+main{max-width:600px;margin:20px auto;padding:15px}
+.card{background:white;border-radius:16px;padding:20px;box-shadow:0 4px 20px #0001}
+button,select{padding:13px;border:0;border-radius:9px;margin:5px;font-size:16px}
+button{background:#16865c;color:white}
+#reader{width:100%;margin:15px auto}
+.status{padding:15px;background:#edf2f8;border-radius:10px;margin-top:15px;overflow-wrap:anywhere}
+.ok{background:#dff7e8;color:#126b42}
+.bad{background:#ffe7e7;color:#a52b36}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h2>📷 SCANAPP QR SCANNER</h2>
-  <p>STUDENT BUS CHECK-IN SYSTEM</p>
+<h2>📷 STUDENT BUS SCANNER</h2>
+<p>ระบบสแกน QR Code ขึ้นรถ</p>
 </header>
-
 <main>
-
-  <section class="card center">
-    <h3>ระบบสแกน QR Code</h3>
-    <p class="small">เลือกกล้องหลังโทรศัพท์เพื่อเริ่มสแกน</p>
-
-    <label for="cameraSelect">เลือกกล้อง</label>
-    <select id="cameraSelect">
-      <option value="">กำลังค้นหากล้อง...</option>
-    </select>
-
-    <div id="reader"></div>
-
-    <button id="startBtn" class="start" onclick="startScan()">
-      📷 เปิดกล้องเพื่อสแกน
-    </button>
-
-    <button id="stopBtn" class="stop" onclick="stopScan()" disabled>
-      ปิดกล้อง
-    </button>
-
-    <div id="status" class="status">
-      กำลังเตรียมระบบสแกน...
-    </div>
-
-    <div class="info">
-      <b>ข้อมูลการสแกน</b>
-      <p id="busInfo">รถ: กำลังตรวจสอบ</p>
-      <p id="connectionInfo">สถานะ: กำลังเชื่อมต่อ</p>
-    </div>
-  </section>
-
-  <section class="card">
-    <b>คำแนะนำ</b>
-    <p class="small">
-      1. อนุญาตให้เว็บไซต์ใช้กล้อง
-      <br>
-      2. เลือกกล้องหลังโทรศัพท์
-      <br>
-      3. กดเปิดกล้องเพื่อสแกน
-      <br>
-      4. นำ QR Code กลางมาไว้ในกรอบ
-      <br>
-      5. รอระบบแจ้งผลการบันทึก
-    </p>
-  </section>
-
+<div class="card">
+<h3>สแกน QR Code นักศึกษา</h3>
+<select id="cameraSelect" style="width:100%">
+<option value="">กำลังค้นหากล้อง...</option>
+</select>
+<div id="reader"></div>
+<button id="startBtn" onclick="startScan()">เปิดกล้อง</button>
+<button id="stopBtn" onclick="stopScan()" disabled>ปิดกล้อง</button>
+<div id="status" class="status">กำลังเตรียมระบบ</div>
+<p id="busInfo"></p>
+</div>
 </main>
-
-<footer class="footer">
-  STUDENT BUS CHECK-IN SYSTEM
-</footer>
-
 <script>
+const API_URL='ใส่_WEB_APP_URL_จริง_ที่ลงท้ายด้วย_exec';
 
-// ============================================================
-// CONFIGURATION
-// ============================================================
+const QR_TEXT='STUDENT-BUS-CHECKIN:STUDENT77-CENTRAL-2026';
 
-// ใส่ URL Web App จาก Google Apps Script ที่ลงท้าย /exec
-const API_URL =
-  'ใส่_WEB_APP_URL_ของ_GOOGLE_APPS_SCRIPT_ตรงนี้';
+const params=new URLSearchParams(location.hash.slice(1));
+const TOKEN=params.get('token')||'';
+const BUS_ID=params.get('bus')||'';
 
-const EXPECTED_QR =
-  'STUDENT-BUS-CHECKIN:STUDENT77-CENTRAL-2026';
+let scanner=null;
+let running=false;
+let busy=false;
+let lastText='';
 
-// ============================================================
-// SESSION FROM URL FRAGMENT
-// ============================================================
-
-const params = new URLSearchParams(
-  window.location.hash.substring(1)
-);
-
-const TOKEN = params.get('token') || '';
-const BUS_ID = params.get('bus') || '';
-
-let qrScanner = null;
-let running = false;
-let busy = false;
-let lastDecoded = '';
-
-const statusBox = document.getElementById('status');
-
-function showStatus(message, type) {
-  statusBox.className = 'status ' + (type || '');
-  statusBox.textContent = message;
+function status(msg,type=''){
+ const el=document.getElementById('status');
+ el.className='status '+type;
+ el.textContent=msg;
 }
 
-// ============================================================
-// INITIALIZE
-// ============================================================
-
-async function initialize() {
-
-  if (!TOKEN || !BUS_ID) {
-    showStatus(
-      'ไม่พบข้อมูลเข้าสู่ระบบ กรุณาเปิด Scanner จากหน้าเจ้าหน้าที่',
-      'bad'
-    );
-
-    document.getElementById('startBtn').disabled = true;
-    return;
-  }
-
-  if (
-    API_URL.includes('ใส่_WEB_APP_URL') ||
-    !API_URL.startsWith('https://')
-  ) {
-    showStatus(
-      'กรุณาตั้งค่า API_URL ให้เป็น Web App URL ก่อน',
-      'bad'
-    );
-
-    document.getElementById('startBtn').disabled = true;
-    return;
-  }
-
-  document.getElementById('busInfo').textContent =
-    'รถ: ' + BUS_ID;
-
-  document.getElementById('connectionInfo').textContent =
-    'สถานะ: พร้อมเชื่อมต่อระบบ';
-
-  if (!window.Html5Qrcode) {
-    showStatus(
-      'ไม่สามารถโหลด HTML5 QR Code Library ได้',
-      'bad'
-    );
-    return;
-  }
-
-  await loadCameras();
+async function init(){
+ if(!TOKEN||!BUS_ID){
+  status('ไม่พบข้อมูลเข้าสู่ระบบ กรุณาเปิดจากหน้าเจ้าหน้าที่','bad');
+  document.getElementById('startBtn').disabled=true;
+  return;
+ }
+ if(!API_URL.startsWith('https://')||API_URL.includes('ใส่_WEB')){
+  status('กรุณาตั้งค่า API_URL ก่อน','bad');
+  document.getElementById('startBtn').disabled=true;
+  return;
+ }
+ document.getElementById('busInfo').textContent='รถ: '+BUS_ID;
+ try{
+  const devices=await Html5Qrcode.getCameras();
+  const select=document.getElementById('cameraSelect');
+  select.innerHTML='';
+  devices.forEach((d,i)=>{
+   const o=document.createElement('option');
+   o.value=d.id;
+   o.textContent=d.label||'Camera '+(i+1);
+   select.appendChild(o);
+  });
+  const back=devices.findIndex(d=>/back|rear|environment|หลัง/i.test(d.label||''));
+  if(back>=0)select.selectedIndex=back;
+  status('พร้อมใช้งาน กรุณาเปิดกล้อง');
+ }catch(e){
+  status('ไม่สามารถเข้าถึงกล้อง: '+e.message,'bad');
+ }
 }
 
-// ============================================================
-// CAMERA LIST
-// ============================================================
-
-async function loadCameras() {
-  const select = document.getElementById('cameraSelect');
-
-  try {
-    const devices = await Html5Qrcode.getCameras();
-
-    select.innerHTML = '';
-
-    if (!devices || devices.length === 0) {
-      select.innerHTML =
-        '<option value="">ไม่พบกล้อง</option>';
-
-      showStatus('ไม่พบกล้องในอุปกรณ์', 'bad');
-      return;
-    }
-
-    devices.forEach((camera, index) => {
-      const option = document.createElement('option');
-
-      option.value = camera.id;
-      option.textContent =
-        camera.label || ('Camera ' + (index + 1));
-
-      select.appendChild(option);
-    });
-
-    const backCamera = devices.findIndex(camera =>
-      /back|rear|environment|หลัง/i.test(camera.label || '')
-    );
-
-    if (backCamera >= 0) {
-      select.selectedIndex = backCamera;
-    }
-
-    showStatus(
-      'พบกล้อง ' + devices.length + ' ตัว พร้อมเริ่มสแกน'
-    );
-
-  } catch (error) {
-    select.innerHTML =
-      '<option value="">เลือกกล้องไม่ได้</option>';
-
-    showStatus(
-      'ไม่สามารถเข้าถึงกล้องได้: ' + error.message,
-      'bad'
-    );
-  }
+async function startScan(){
+ if(running||busy)return;
+ const camera=document.getElementById('cameraSelect').value;
+ if(!camera){status('ไม่พบกล้อง','bad');return}
+ try{
+  scanner=new Html5Qrcode('reader');
+  await scanner.start(camera,{fps:10,qrbox:{width:250,height:250}},
+   text=>onScan(text),()=>{});
+  running=true;
+  document.getElementById('startBtn').disabled=true;
+  document.getElementById('stopBtn').disabled=false;
+  document.getElementById('cameraSelect').disabled=true;
+  status('กล้องเปิดแล้ว กรุณาสแกน QR Code');
+ }catch(e){status('เปิดกล้องไม่ได้: '+e.message,'bad')}
 }
 
-// ============================================================
-// START CAMERA
-// ============================================================
-
-async function startScan() {
-  if (running || busy) return;
-
-  const cameraId =
-    document.getElementById('cameraSelect').value;
-
-  if (!cameraId) {
-    showStatus('กรุณาเลือกกล้องก่อน', 'bad');
-    return;
-  }
-
-  try {
-    qrScanner = new Html5Qrcode('reader');
-
-    await qrScanner.start(
-      cameraId,
-      {
-        fps: 10,
-        qrbox: {
-          width: 250,
-          height: 250
-        },
-        aspectRatio: 1
-      },
-      decodedText => onQrSuccess(decodedText),
-      () => {}
-    );
-
-    running = true;
-
-    document.getElementById('startBtn').disabled = true;
-    document.getElementById('stopBtn').disabled = false;
-    document.getElementById('cameraSelect').disabled = true;
-
-    showStatus(
-      'กล้องพร้อมแล้ว กรุณานำ QR Code มาไว้ในกรอบ'
-    );
-
-  } catch (error) {
-    qrScanner = null;
-
-    showStatus(
-      'เปิดกล้องไม่ได้: ' + error.message +
-      ' กรุณาตรวจสอบสิทธิ์กล้องและ HTTPS',
-      'bad'
-    );
-  }
+function onScan(text){
+ if(busy||text===lastText)return;
+ busy=true;
+ lastText=text;
+ if(text.trim()!==QR_TEXT){
+  status('QR Code ไม่ถูกต้อง','bad');
+  resetScan();
+  return;
+ }
+ status('อ่าน QR สำเร็จ กำลังบันทึก...');
+ sendScan(text);
 }
 
-// ============================================================
-// QR RESULT
-// ============================================================
-
-function onQrSuccess(decodedText) {
-  if (busy || decodedText === lastDecoded) return;
-
-  busy = true;
-  lastDecoded = decodedText;
-
-  if (decodedText.trim() !== EXPECTED_QR) {
-    showStatus('❌ QR Code ไม่ถูกต้อง', 'bad');
-
-    setTimeout(() => {
-      busy = false;
-      lastDecoded = '';
-    }, 2000);
-
-    return;
-  }
-
-  showStatus('อ่าน QR สำเร็จ กำลังส่งข้อมูลไปยังระบบ...');
-
-  sendScan(decodedText);
+function resetScan(){
+ setTimeout(()=>{busy=false;lastText=''},2500);
 }
 
-// ============================================================
-// SEND TO GOOGLE APPS SCRIPT
-// ============================================================
+function sendScan(qr){
+ const callback='cb_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+ const script=document.createElement('script');
+ let done=false;
 
-function sendScan(qrText) {
+ const timer=setTimeout(()=>{
+  finish();
+  status('หมดเวลารอการเชื่อมต่อ กรุณาลองอีกครั้ง','bad');
+ },20000);
 
-  const callbackName =
-    'scanCallback_' + Date.now() + '_' +
-    Math.floor(Math.random() * 100000);
+ function finish(){
+  if(done)return;
+  done=true;
+  clearTimeout(timer);
+  delete window[callback];
+  script.remove();
+  resetScan();
+ }
 
-  const script = document.createElement('script');
-
-  let completed = false;
-
-  const timeout = setTimeout(() => {
-    finish();
-
-    showStatus(
-      'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองอีกครั้ง',
-      'bad'
-    );
-  }, 20000);
-
-  function finish() {
-    if (completed) return;
-
-    completed = true;
-
-    clearTimeout(timeout);
-    delete window[callbackName];
-
-    script.remove();
-
-    setTimeout(() => {
-      busy = false;
-      lastDecoded = '';
-    }, 3000);
+ window[callback]=result=>{
+  if(result.ok){
+   status('✅ '+result.message+' | '+result.busName+
+    ' | '+result.staffName+' | '+result.time,'ok');
+  }else{
+   status('❌ '+result.message,'bad');
   }
+  finish();
+ };
 
-  window[callbackName] = result => {
-    if (completed) return;
+ const url=new URL(API_URL);
+ url.searchParams.set('action','scan');
+ url.searchParams.set('callback',callback);
+ url.searchParams.set('token',TOKEN);
+ url.searchParams.set('bus',BUS_ID);
+ url.searchParams.set('qr',qr);
 
-    if (result && result.ok) {
-      showStatus(
-        '✅ ' + result.message +
-        ' | รถ: ' + result.busName +
-        ' | เจ้าหน้าที่: ' + result.staffName +
-        ' | เวลา: ' + result.time,
-        'ok'
-      );
-    } else {
-      showStatus(
-        '❌ ' +
-        (result && result.message
-          ? result.message
-          : 'ไม่สามารถบันทึกข้อมูลได้'),
-        'bad'
-      );
-    }
-
-    finish();
-  };
-
-  const url = new URL(API_URL);
-
-  url.searchParams.set('action', 'scan');
-  url.searchParams.set('callback', callbackName);
-  url.searchParams.set('token', TOKEN);
-  url.searchParams.set('bus', BUS_ID);
-  url.searchParams.set('qr', qrText);
-
-  script.src = url.toString();
-
-  script.onerror = () => {
-    finish();
-
-    showStatus(
-      'ไม่สามารถติดต่อ Google Apps Script ได้',
-      'bad'
-    );
-  };
-
-  document.body.appendChild(script);
+ script.src=url.toString();
+ script.onerror=()=>{
+  finish();
+  status('เชื่อมต่อ Google Apps Script ไม่สำเร็จ','bad');
+ };
+ document.body.appendChild(script);
 }
 
-// ============================================================
-// STOP CAMERA
-// ============================================================
-
-async function stopScan() {
-  if (qrScanner && running) {
-    try {
-      await qrScanner.stop();
-      await qrScanner.clear();
-    } catch (error) {
-      console.error(error);
-    }
-  }
-
-  qrScanner = null;
-  running = false;
-  busy = false;
-  lastDecoded = '';
-
-  document.getElementById('reader').innerHTML = '';
-
-  document.getElementById('startBtn').disabled = false;
-  document.getElementById('stopBtn').disabled = true;
-  document.getElementById('cameraSelect').disabled = false;
-
-  showStatus('ปิดกล้องแล้ว');
+async function stopScan(){
+ if(scanner&&running){
+  try{await scanner.stop();await scanner.clear()}catch(e){}
+ }
+ scanner=null;
+ running=false;
+ busy=false;
+ lastText='';
+ document.getElementById('reader').innerHTML='';
+ document.getElementById('startBtn').disabled=false;
+ document.getElementById('stopBtn').disabled=true;
+ document.getElementById('cameraSelect').disabled=false;
+ status('ปิดกล้องแล้ว');
 }
 
-// ============================================================
-// START
-// ============================================================
-
-window.addEventListener('load', initialize);
-
-window.addEventListener('beforeunload', () => {
-  if (qrScanner && running) {
-    qrScanner.stop().catch(() => {});
-  }
-});
-
+window.addEventListener('load',init);
 </script>
-
 </body>
 </html>
